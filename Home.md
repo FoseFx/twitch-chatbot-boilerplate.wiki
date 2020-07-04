@@ -3,4 +3,4 @@
 ## Table of contents
 * [Caveats][caveats-page]
 
-[caveats-page]: /Caveats
+[caveats-page]: Caveats
