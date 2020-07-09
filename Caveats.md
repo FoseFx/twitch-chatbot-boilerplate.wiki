@@ -34,3 +34,22 @@ await joinChannel("fosefx");
 await leaveChannel("fosefx");
 ...
 ```
+
+### On join and part
+If you want to trigger any action when the bot is invited or removed to/from a chatroom you can do that using the `boilerplate` EventEmitter.
+
+```TypeScript
+import { joinChannel, leaveChannel } from 'twitch-chatbot-boilerplate';
+
+const { client, boilerplate } = await initialize(/*...*/);
+
+boilerplate.on("join", ({authData, basicProfile}) => {
+  client.say(basicProfile.login, `HeyGuys Hey, chat of @{basicProfile.login}`)
+});
+
+boilerplate.on("leave", ({authData, basicProfile}) => {
+  db.removeEverythingIKnowAbout(basicProfile.id);
+});
+
+
+```
