@@ -53,3 +53,20 @@ boilerplate.on("leave", ({authData, basicProfile}) => {
 
 
 ```
+## Request permissions (Scopes)
+
+More on scopes: https://dev.twitch.tv/docs/authentication#scopes
+
+When the streamer adds your bot you can ask them for more permissions using the `scopes` property in the `initialize()` options object and recieve the the token using the boilerplate events mentioned above:
+
+```TypeScript
+const { client, boilerplate } = await initialize({
+ scopes: ['channel:read:hype_train', 'user:read:email']
+});
+
+boilerplate.on('join', async ({ authData, basicProfile }) => {
+  await sendVerificationEmail(basicProfile.email);
+  addListenerForHypeTrain(authData.access_token);
+})
+```
+
